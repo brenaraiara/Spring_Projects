@@ -22,4 +22,6 @@ public class Cuidador {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     public Turno turno;
+    @Column(nullable = false)
+    private String email;
 }

@@ -11,4 +11,5 @@ public interface AnimalRepository extends JpaRepository<Animal, Long> {
     List<Animal> findByEspecieContainingIgnoreCase(String especie);
     List<Animal> findByNomeContainingIgnoreCase(String nome);
     List<Animal> findByIdadeBetween(int idadeMin, int idadeMax);
+    long countByHabitatId(Long habitatId);
 }

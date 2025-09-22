@@ -20,7 +20,8 @@ public class CuidadorService {
                 c.getId(),
                 c.getNome(),
                 c.getEspecialidade(),
-                c.getTurno()
+                c.getTurno(),
+                c.getEmail()
         );
     }
 
