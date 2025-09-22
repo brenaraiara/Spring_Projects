@@ -2,6 +2,11 @@ package com.Aula5.ProjetoZoo.ApiZoologico.controllers;
 
 import com.Aula5.ProjetoZoo.ApiZoologico.models.Habitat;
 import com.Aula5.ProjetoZoo.ApiZoologico.services.HabitatService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,10 +24,18 @@ public class HabitatController {
 
     private final HabitatService habitatService;
 
+    @Operation(
+            summary = "Lista todos os habitats ou filtra por tipo ou nome",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "Lista de habitats",
+                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = Habitat.class))),
+                    @ApiResponse(responseCode = "404", description = "Nenhum habitat encontrado", content = @Content)
+            }
+    )
     @GetMapping
     public ResponseEntity<List<Habitat>> listAll(
-            @RequestParam(required = false) String tipo,
-            @RequestParam(required = false) String nome) {
+            @Parameter(description = "Tipo do habitat") @RequestParam(required = false) String tipo,
+            @Parameter(description = "Nome do habitat") @RequestParam(required = false) String nome) {
         List<Habitat> habitats;
         if (tipo != null) {
             habitats = habitatService.findByTipo(tipo);
@@ -34,6 +47,14 @@ public class HabitatController {
         return ResponseEntity.ok(habitats);
     }
 
+    @Operation(
+            summary = "Busca um habitat pelo ID",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "Habitat encontrado",
+                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = Habitat.class))),
+                    @ApiResponse(responseCode = "404", description = "Habitat não encontrado", content = @Content)
+            }
+    )
     @GetMapping("/{id}")
     public ResponseEntity<?> findById(@PathVariable Long id) {
         try {
@@ -44,12 +65,28 @@ public class HabitatController {
         }
     }
 
+    @Operation(
+            summary = "Adiciona um novo habitat",
+            responses = {
+                    @ApiResponse(responseCode = "201", description = "Habitat criado com sucesso",
+                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = Habitat.class))),
+                    @ApiResponse(responseCode = "400", description = "Dados inválidos", content = @Content)
+            }
+    )
     @PostMapping
     public ResponseEntity<Habitat> create(@RequestBody Habitat habitat) {
         Habitat criado = habitatService.create(habitat);
         return ResponseEntity.status(HttpStatus.CREATED).body(criado);
     }
 
+    @Operation(
+            summary = "Atualiza um habitat pelo ID",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "Habitat atualizado com sucesso",
+                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = Habitat.class))),
+                    @ApiResponse(responseCode = "404", description = "Habitat não encontrado", content = @Content)
+            }
+    )
     @PutMapping("/{id}")
     public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Habitat habitat) {
         try {
@@ -60,6 +97,13 @@ public class HabitatController {
         }
     }
 
+    @Operation(
+            summary = "Remove um habitat pelo ID",
+            responses = {
+                    @ApiResponse(responseCode = "204", description = "Habitat removido com sucesso", content = @Content),
+                    @ApiResponse(responseCode = "404", description = "Habitat não encontrado", content = @Content)
+            }
+    )
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         habitatService.delete(id);
