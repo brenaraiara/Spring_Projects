@@ -31,6 +31,7 @@ public class CuidadorService {
                 .nome(dto.nome())
                 .especialidade(dto.especialidade())
                 .turno(dto.turno())
+                .email(dto.email())
                 .build();
     }
 
@@ -48,6 +49,11 @@ public class CuidadorService {
     }
 
     public CuidadorDto create(CuidadorDto dto) {
+        cuidadorRepository.findByEmail(dto.email())
+                .ifPresent(c -> {
+                    throw new RuntimeException("Email já cadastrado para outro cuidador");
+                });
+
         Cuidador c = toEntity(dto);
         Cuidador salvo = cuidadorRepository.save(c);
         return toDto(salvo);
@@ -60,6 +66,7 @@ public class CuidadorService {
         existente.setNome(dto.nome());
         existente.setEspecialidade(dto.especialidade());
         existente.setTurno(dto.turno());
+        existente.setEmail(dto.email());
 
         Cuidador atualizado = cuidadorRepository.save(existente);
         return toDto(atualizado);
