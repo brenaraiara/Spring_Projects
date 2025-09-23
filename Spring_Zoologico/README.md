@@ -77,6 +77,16 @@ src
 | DELETE | /animais/{id}            | Excluir animal              |
 | GET    | /animais/filtro?especie= | Filtrar animais por espécie |
 ```
+### 6.1. Documentação Swagger
+
+Após rodar o projeto (`mvn spring-boot:run`), você pode acessar a documentação interativa da API via navegador no link:
+
+[Swagger UI](http://localhost:8080/swagger-ui/index.html)
+
+Nela, é possível:
+- Visualizar todos os endpoints da API.
+- Consultar parâmetros e respostas esperadas.
+
 ### 7. Testes
 - Os testes estão na pasta src/test/java.
 - Utilize JUnit 5.
