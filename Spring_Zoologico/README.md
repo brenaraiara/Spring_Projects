@@ -1,55 +1,95 @@
 # API Zoológico
 
-API de gerenciamento de animais, habitats e cuidadores de um zoológico, construída em **Java** com **Spring Boot** e **JPA/Hibernate**.
+API REST desenvolvida em **Spring Boot** para gerenciar informações de um zoológico, permitindo CRUD de animais, cuidadores, habitats e envio de e-mails.
 
-## Funcionalidades
+---
 
-- Cadastro, atualização, consulta e remoção de **animais**.
-- Cadastro, atualização, consulta e remoção de **cuidadores**.
-- Cadastro, atualização, consulta e remoção de **habitats**.
-- Registro de **alimentação** dos animais.
-- Relacionamento entre animais, cuidadores e habitats.
-- Validação de dados de entrada e tratamento de erros.
+## 🛠 Tecnologias utilizadas
 
-## Tecnologias
+- Java 21
+- Spring Boot 3.5.5
+- Spring Data JPA
+- MySQL
+- Spring Mail (SMTP Mailtrap)
+- JUnit 5
+- Maven
 
-- Java 17  
-- Spring Boot  
-- Spring Data JPA  
-- Hibernate  
-- Banco de Dados MySQL  
-- Lombok  
-- Maven  
+## 📦 Estrutura do projeto
+```
+src
+├── main
+│ ├── java
+│ │ └── com.Aula5.ProjetoZoo.ApiZoologico
+│ │ ├── controllers
+│ │ ├── models
+│ │ ├── repositories
+│ │ └── services
+│ └── resources
+│ └── application.properties
+└── test
+└── java
+└── com.Aula5.ProjetoZoo.ApiZoologico
+```
 
+## 🔹 Funcionalidades
 
-## Endpoints Principais
+- CRUD de **Animais**, **Cuidadores**, **Habitat**, etc.
+- Envio de e-mail de atualização de cadastro de animais para cuidadores.
+- Consultas com filtros (ex.: buscar animais por espécie ou habitat).
+- Integração com banco **MySQL**.
 
-### Animais
-- `POST /animal` – Criar um novo animal  
-- `GET /animal` – Listar todos os animais  
-- `GET /animal/{id}` – Buscar animal por ID  
-- `PUT /animal/{id}` – Atualizar animal  
-- `DELETE /animal/{id}` – Deletar animal  
+---
 
-### Cuidadores
-- `POST /cuidador` – Criar cuidador  
-- `GET /cuidador` – Listar cuidadores  
-- `PUT /cuidador/{id}` – Atualizar cuidador  
-- `DELETE /cuidador/{id}` – Deletar cuidador  
+## ⚡ Configuração do projeto
 
-### Habitats
-- `POST /habitat` – Criar habitat  
-- `GET /habitat` – Listar habitats  
-- `PUT /habitat/{id}` – Atualizar habitat  
-- `DELETE /habitat/{id}` – Deletar habitat  
+### 1. Clone o repositório: 
+- git clone https://github.com/seu-usuario/ApiZoologico.git
 
-### Alimentação
-- `POST /alimentacao` – Registrar alimentação do animal  
-- `GET /alimentacao` – Listar alimentações  
-- `PUT /alimentacao/{id}` – Atualizar alimentação  
-- `DELETE /alimentacao/{id}` – Remover alimentação  
+### 2. Configure o banco de dados MySQL em application.properties:
+- spring.datasource.url=jdbc:mysql://localhost:3306/ApiZoologico?useSSL=false&serverTimezone=UTC
+- spring.datasource.username=root
+- spring.datasource.password=admin
+- spring.jpa.hibernate.ddl-auto=update
 
-### Autores
+### 3. Configure o Mailtrap:
+- spring.mail.host=sandbox.smtp.mailtrap.io
+- spring.mail.port=2525
+- spring.mail.username=SEU_USERNAME_MAILTRAP
+- spring.mail.password=SEU_PASSWORD_MAILTRAP
+- spring.mail.properties.mail.smtp.auth=true
+- spring.mail.properties.mail.smtp.starttls.enable=true
+
+### 4. Rode o projeto:
+- mvn spring-boot:run
+
+### 5. Testando envio de e-mail
+- Configure o e-mail do cuidador com o endereço do Mailtrap.
+- Execute o teste EmailServiceTest para verificar o envio.
+
+### 6. Endpoints principais
+```
+| Método | Endpoint                 | Descrição                   |
+| ------ | -------------------------| ----------------------------|
+| GET    | /animais                 | Listar todos os animais     |
+| GET    | /animais/{id}            | Buscar animal por ID        |
+| POST   | /animais                 | Criar um novo animal        |
+| PUT    | /animais/{id}            | Atualizar animal existente  |
+| DELETE | /animais/{id}            | Excluir animal              |
+| GET    | /animais/filtro?especie= | Filtrar animais por espécie |
+```
+### 7. Testes
+- Os testes estão na pasta src/test/java.
+- Utilize JUnit 5.
+- Mockito é usado para simular envio de e-mails.
+
+### 8. Observações
+- Para desenvolvimento, utilize o Mailtrap para evitar envio de e-mails reais.
+- As credenciais do Mailtrap estão configuradas em application.properties e podem ser alteradas para uso em produção.
+
+### 9. Licença
+- Projeto open source. Sinta-se à vontade para contribuir. 💛
+---
+## Autores
 - Pedro Henrique
 - Brena Barradas
 - Luiz Vinicius
