@@ -3,6 +3,7 @@ package com.Aula5.ProjetoZoo.ApiZoologico.controllers;
 import com.Aula5.ProjetoZoo.ApiZoologico.models.Veterinario;
 import com.Aula5.ProjetoZoo.ApiZoologico.services.VeterinarioService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -46,6 +47,7 @@ public class VeterinarioController {
                     @ApiResponse(responseCode = "404", description = "Veterinário não encontrado", content = @Content)
             }
     )
+
     @GetMapping("/{id}")
     public ResponseEntity<?> getById(@PathVariable Long id) {
         try {
@@ -53,6 +55,27 @@ public class VeterinarioController {
         } catch (RuntimeException e) {
             return buildErrorResponse("Veterinário não encontrado", e.getMessage(), HttpStatus.NOT_FOUND);
         }
+    }
+    @Operation(
+            summary = "Filtrar veterinários por especialidade",
+            description = "Retorna todos os veterinários que possuem a especialidade informada",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "Lista de veterinários encontrada",
+                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = Veterinario.class))),
+                    @ApiResponse(responseCode = "404", description = "Nenhum veterinário encontrado", content = @Content)
+            }
+    )
+    @GetMapping("/filtro")
+    public ResponseEntity<List<Veterinario>> buscarPorEspecialidade(
+            @Parameter(description = "Especialidade do veterinário para filtrar", example = "Felinos")
+            @RequestParam String especialidade) {
+
+        List<Veterinario> veterinarios = veterinarioService.findByEspecialidade(especialidade);
+
+        if (veterinarios.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(veterinarios);
     }
 
     @Operation(

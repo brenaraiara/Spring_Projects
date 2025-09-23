@@ -41,4 +41,8 @@ public class VeterinarioService {
         Veterinario veterinario = findById(id);
         veterinarioRepository.delete(veterinario);
     }
+    public List<Veterinario> findByEspecialidade(String especialidade) {
+        return veterinarioRepository.findByEspecialidadeIgnoreCase(especialidade);
+    }
+
 }
