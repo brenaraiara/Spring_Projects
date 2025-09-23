@@ -40,7 +40,7 @@ src
 
 ---
 
-## ⚡ Configuração do projeto
+## Configuração do projeto
 
 ### 1. Clone o repositório: 
 - git clone https://github.com/seu-usuario/ApiZoologico.git
