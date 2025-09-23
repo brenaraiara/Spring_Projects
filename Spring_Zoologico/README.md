@@ -4,7 +4,7 @@ API REST desenvolvida em **Spring Boot** para gerenciar informações de um zool
 
 ---
 
-## 🛠 Tecnologias utilizadas
+## Tecnologias utilizadas
 
 - Java 21
 - Spring Boot 3.5.5
@@ -14,7 +14,7 @@ API REST desenvolvida em **Spring Boot** para gerenciar informações de um zool
 - JUnit 5
 - Maven
 
-## 📦 Estrutura do projeto
+## Estrutura do projeto
 ```
 src
 ├── main
@@ -31,7 +31,7 @@ src
 └── com.Aula5.ProjetoZoo.ApiZoologico
 ```
 
-## 🔹 Funcionalidades
+## Funcionalidades
 
 - CRUD de **Animais**, **Cuidadores**, **Habitat**, etc.
 - Envio de e-mail de atualização de cadastro de animais para cuidadores.
@@ -40,7 +40,7 @@ src
 
 ---
 
-## ⚡ Configuração do projeto
+## Configuração do projeto
 
 ### 1. Clone o repositório: 
 - git clone https://github.com/seu-usuario/ApiZoologico.git
@@ -67,16 +67,15 @@ src
 - Execute o teste EmailServiceTest para verificar o envio.
 
 ### 6. Endpoints principais
-```
-| Método | Endpoint                 | Descrição                   |
-| ------ | -------------------------| ----------------------------|
-| GET    | /animais                 | Listar todos os animais     |
-| GET    | /animais/{id}            | Buscar animal por ID        |
-| POST   | /animais                 | Criar um novo animal        |
-| PUT    | /animais/{id}            | Atualizar animal existente  |
-| DELETE | /animais/{id}            | Excluir animal              |
-| GET    | /animais/filtro?especie= | Filtrar animais por espécie |
-```
+| Método  | Endpoint                         | Descrição                    |
+|---------|----------------------------------|------------------------------|
+| `GET`   | /animais                         | Retorna todos os animais     |
+| `GET`   | /animais/{id}                    | Retorna um animal por ID     |
+| `POST`  | /animais                         | Cria um novo animal          |
+| `PUT`   | /animais/{id}                    | Atualiza um animal existente |
+| `DELETE`| /animais/{id}                    | Remove um animal             |
+| `GET`   | /animais/filtro?especie=Espécie  | Filtra animais por espécie   |
+
 ### 6.1. Documentação Swagger
 
 Após rodar o projeto (`mvn spring-boot:run`), você pode acessar a documentação interativa da API via navegador no link:
