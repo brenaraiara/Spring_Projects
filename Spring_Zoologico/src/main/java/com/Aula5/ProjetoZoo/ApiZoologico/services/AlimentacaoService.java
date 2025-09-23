@@ -25,12 +25,12 @@ public class AlimentacaoService {
     }
 
     public Alimentacao create(AlimentacaoDto dto) {
-        Animal animal = animalRepository.findById(dto.getAnimalId())
+        Animal animal = animalRepository.findById(dto.animalId())
                 .orElseThrow(() -> new RuntimeException("Animal não encontrado"));
 
         Alimentacao alimentacao = new Alimentacao();
-        alimentacao.setQuantidadeDiaria(dto.getQuantidadeDiaria());
-        alimentacao.setTipoComida(dto.getTipoComida());
+        alimentacao.setQuantidadeDiaria(dto.quantidadeDiaria());
+        alimentacao.setTipoComida(dto.tipoComida());
         alimentacao.setAnimal(animal);
 
         return alimentacaoRepository.save(alimentacao);
@@ -40,11 +40,11 @@ public class AlimentacaoService {
         Alimentacao alimentacao = alimentacaoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Alimentação não encontrada"));
 
-        Animal animal = animalRepository.findById(dto.getAnimalId())
+        Animal animal = animalRepository.findById(dto.animalId())
                 .orElseThrow(() -> new RuntimeException("Animal não encontrado"));
 
-        alimentacao.setQuantidadeDiaria(dto.getQuantidadeDiaria());
-        alimentacao.setTipoComida(dto.getTipoComida());
+        alimentacao.setQuantidadeDiaria(dto.quantidadeDiaria());
+        alimentacao.setTipoComida(dto.tipoComida());
         alimentacao.setAnimal(animal);
 
         return alimentacaoRepository.save(alimentacao);
