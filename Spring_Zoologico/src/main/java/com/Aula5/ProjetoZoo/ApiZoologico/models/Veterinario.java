@@ -20,6 +20,6 @@ public class Veterinario {
 
     private String nome;
     private int idade;
-    private int CRMV;
+    private String crmv;
     private String especialidade;
 }

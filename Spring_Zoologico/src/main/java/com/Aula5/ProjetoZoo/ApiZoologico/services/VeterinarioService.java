@@ -33,7 +33,15 @@ public class VeterinarioService {
     public Veterinario update(Long id, Veterinario veterinarioAtualizado){
         Veterinario veterinario = findById(id);
 
-        veterinario.setNome(veterinarioAtualizado.getNome());
+        if (veterinarioAtualizado.getNome() != null)
+            veterinario.setNome(veterinarioAtualizado.getNome());
+
+        if (veterinarioAtualizado.getCrmv() != null)
+            veterinario.setCrmv(veterinarioAtualizado.getCrmv());
+
+        if (veterinarioAtualizado.getEspecialidade() != null)
+            veterinario.setEspecialidade(veterinarioAtualizado.getEspecialidade());
+
         return veterinarioRepository.save(veterinario);
     }
 
