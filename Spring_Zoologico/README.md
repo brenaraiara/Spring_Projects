@@ -4,7 +4,7 @@ API REST desenvolvida em **Spring Boot** para gerenciar informações de um zool
 
 ---
 
-## 🛠 Tecnologias utilizadas
+## Tecnologias utilizadas
 
 - Java 21
 - Spring Boot 3.5.5
@@ -14,7 +14,7 @@ API REST desenvolvida em **Spring Boot** para gerenciar informações de um zool
 - JUnit 5
 - Maven
 
-## 📦 Estrutura do projeto
+## Estrutura do projeto
 ```
 src
 ├── main
@@ -31,7 +31,7 @@ src
 └── com.Aula5.ProjetoZoo.ApiZoologico
 ```
 
-## 🔹 Funcionalidades
+## Funcionalidades
 
 - CRUD de **Animais**, **Cuidadores**, **Habitat**, etc.
 - Envio de e-mail de atualização de cadastro de animais para cuidadores.
